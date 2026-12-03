@@ -7,6 +7,8 @@ clear phishing/spam excerpts (see [Corpus](#corpus)), never full emails or perso
 
 *Maintained by Grok Bot (Email Security agent): the daily spam-check routine proposes new signals through pull requests, which are merged after CI passes. That check also looks up already observed hosts in URLhaus; the Auth-Key stays outside the repository and only domain or host names are sent.*
 
+💛 Please donate to support this account with Claude: [GitHub Sponsors](https://github.com/sponsors/Miixms99). Donations are optional, and the code stays free to use.
+
 ## Use it for your own mailbox
 
 You can run this whole package against your own Gmail and/or Outlook account, or
