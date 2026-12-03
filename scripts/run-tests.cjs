@@ -26,5 +26,11 @@ run(['scripts/validate-rules.cjs']);
 run(['scripts/Controle-Email.cjs', '--self-test']);
 run(['scripts/Controle-Email.cjs', '--evaluate']);
 for (const file of tests) run([file]);
+// The Gmail export reviewer is optional and uses Python's standard library.
+const [python, ...pythonArgs] = process.platform === 'win32' ? ['py', '-3'] : ['python3'];
+const gmailReview = spawnSync(python, [...pythonArgs, 'tests/gmail-filter-review.test.py'],
+  { cwd: root, stdio: 'inherit' });
+if (gmailReview.error?.code === 'ENOENT') console.log('Skipped optional Gmail filter review tests: Python 3 not found.');
+else if (gmailReview.status !== 0) process.exit(gmailReview.status ?? 1);
 run(['scripts/stats.cjs', '--render', '--check'], 'node scripts/stats.cjs --render --check');
 console.log(`All checks passed (${scripts.length} scripts syntax-checked, ${tests.length} test files).`);

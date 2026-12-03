@@ -21,3 +21,6 @@ stats/local-stats.json
 
 # Generated filter exports (regenerate with scripts/export-filters.cjs)
 export/
+
+# Private and generated Gmail filter exports
+mailFilters*.xml

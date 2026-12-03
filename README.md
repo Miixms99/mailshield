@@ -70,7 +70,8 @@ Grok Bot reviews every issue and decides what to do: accept it, ask for more inf
 | Corpus | `corpus/`, `scripts/corpus.cjs` | Redacted phishing/spam/ad samples (`corpus/sample.schema.json`), privacy scan and offline detection evaluation. |
 | Project status | `stats/stats.json`, `scripts/stats.cjs` | Public aggregate counts (mails checked, phishing, spam, blocks) and the README status block. No addresses or personal data. Self-hosters keep their own counts in the gitignored `stats/local-stats.json` (`--init-local`). |
 | Self-hosting | `GETTING-STARTED.md`, `config/accounts.example.json`, `scripts/accounts.cjs` | Guide and optional local mailbox list (labels and providers only; the real `config/accounts.json` is gitignored). |
-| Filter export | `scripts/export-filters.cjs` | Optional, reviewable Gmail `mailFilters.xml` and Outlook blocked-senders list from current domain and marker signals. Nothing is applied automatically. |
+| Filter export | `scripts/export-filters.cjs` | Optional Gmail `mailFilters.xml` (label only) and Outlook blocked-senders list from domain and marker signals. Nothing is applied automatically. |
+| Gmail filter review | `scripts/review-gmail-filters.py` | Compares a private Gmail export against MailShield proposals offline and prints counts only. |
 | Tests | `tests/`, `scripts/run-tests.cjs` | Offline, synthetic-only test suite run by CI. |
 
 ### Rule routing
