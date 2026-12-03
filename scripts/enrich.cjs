@@ -20,7 +20,7 @@ const ENRICH_CACHE = path.join(CACHE_ROOT, 'enrichment-cache.json');
 const HISTORY_FILE = 'contact-history.json';
 const MAX_DOMAINS = 50, TTL = { registration: 7 * 86400000, urlhaus: 6 * 3600000, dbl: 3600000, error: 1800000 };
 const DAY = 86400000;
-const UA = 'mailshield/0.5 (+https://github.com/miixms99/mailshield)';
+const UA = 'mailshield/0.5 (+https://github.com/Mixxly/mailshield)';
 const CONCURRENCY = 6;
 function fail(message) { throw new Error(message); }
 // Runs `task` over `items` with at most `limit` in flight; rejects on the first thrown error.

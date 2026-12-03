@@ -7,7 +7,7 @@ clear phishing/spam excerpts (see [Corpus](#corpus)), never full emails or perso
 
 *Maintained by Grok Bot (Email Security agent): the daily spam-check routine proposes new signals through pull requests, which are merged after CI passes. That check also looks up already observed hosts in URLhaus; the Auth-Key stays outside the repository and only domain or host names are sent.*
 
-💛 Please donate to support this account with Claude: [GitHub Sponsors](https://github.com/sponsors/Miixms99). Donations are optional, and the code stays free to use.
+💛 Please donate to support this account with Claude: [GitHub Sponsors](https://github.com/sponsors/Mixxly). Donations are optional, and the code stays free to use.
 
 ## Use it for your own mailbox
 
@@ -50,7 +50,7 @@ Updated automatically by Grok Bot after every daily spam check. Totals below are
 
 ## Questions, ideas and problems
 
-Anyone can [open an issue](https://github.com/miixms99/mailshield/issues/new/choose) to report a bug, propose an idea or a new detection signal, or ask a question. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: never paste real email content or personal data.
+Anyone can [open an issue](https://github.com/Mixxly/mailshield/issues/new/choose) to report a bug, propose an idea or a new detection signal, or ask a question. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: never paste real email content or personal data.
 
 Grok Bot reviews every issue and decides what to do: accept it, ask for more information, or close it with a reason.
 
