@@ -128,7 +128,7 @@ Block the exact address unless you have carefully reviewed a domain block. Do no
 1. In the Gmail search box, open the search-options panel.
 2. Enter a precise criterion. For the rotating campaign marker, use **Has the words**: `"111.957097"` or `"111-957097"` (include the quotes).
 3. Click **Create filter**.
-4. Choose **Delete it** (this moves the message to Trash, it does not delete permanently) and create the filter.
+4. Choose only **Apply the label: Verdacht** to review new matches without moving or deleting mail. Test the search first and leave the option to apply it to existing conversations unchecked.
 5. Gmail may ask you to verify your identity before it saves a new filter. That confirmation has to be done in your browser.
 
 ### Optional: import a generated filter file
@@ -142,9 +142,19 @@ This writes `export/mailFilters.xml` plus a review sheet. The file is optional a
 1. Open **Settings > See all settings > Filters and Blocked Addresses > Import filters**.
 2. Choose `mailFilters.xml`.
 3. **Review every filter** in the confirmation list. The export only includes campaign markers and repeatedly observed malicious sender domains. It never includes shared infrastructure hosts.
-4. Confirm the import. "Delete it" means Trash. You do not have to apply the filters to existing conversations unless you intend to.
+4. Confirm only the entries you want. The current XML applies **Verdacht** only. Re-generate any older MailShield XML that uses **Delete it**. Leave the option to apply it to existing conversations unchecked.
 
 See `export/EXPORT-REVIEW.txt` for the full list and the reasons an entry was included or omitted.
+
+### Compare with your existing Gmail filters first
+
+In **Filters and Blocked Addresses**, select your existing filters and choose **Export**. Save that file outside the repository: it can contain addresses, search terms and forwarding destinations. With Python 3 (standard library only), run:
+
+```bash
+python3 scripts/review-gmail-filters.py ~/Downloads/mailFilters.xml export/mailFilters.xml
+```
+
+The command does not log in, change Gmail, or publish anything. It reports only counts: matching criteria and actions, matching criteria with different actions, and new proposals to review. It checks exact criteria after removing unused defaults, not whether two different Gmail search strings happen to match the same messages. Test any new criterion in Gmail before use. Never commit your Gmail export or copy its criteria directly into public rules.
 
 ## 5. Apply rules in Outlook (manual)
 

@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { loadAccounts, accountsByProvider } = require('./accounts.cjs');
 
+const GMAIL_REVIEW_LABEL = 'Verdacht';
 const ROOT = path.resolve(__dirname, '..');
 const SHARED_INFRA_SUFFIXES = [
   'googleapis.com', 'google.com', 'googleusercontent.com', 'gstatic.com',
@@ -122,7 +123,7 @@ function gmailEntry({ id, updated, properties }) {
 
 function commonGmailAction() {
   return [
-    ['shouldTrash', 'true'],
+    ['label', GMAIL_REVIEW_LABEL],
     ['sizeOperator', 's_sl'],
     ['sizeUnit', 's_smb']
   ];
@@ -158,7 +159,7 @@ function buildGmailXml(signals, options = {}) {
     "<?xml version='1.0' encoding='UTF-8'?>",
     "<!-- Optional, reviewable Gmail filters generated from MailShield",
     `     revision ${revision}. Review every filter before importing. These signals are`,
-    '     not proof of malice and do not authorize unreviewed mailbox actions.',
+    '     not proof of malice. Gmail entries only apply a review label.',
     '     Shared infrastructure hosts are never included. This file contains no',
     '     personal addresses or account data. -->',
     "<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>",
@@ -225,6 +226,8 @@ function buildManifest(signals, extras = {}) {
     optional: true,
     reviewRequired: true,
     automaticMailboxActions: false,
+    gmailAction: 'label_only',
+    gmailLabel: GMAIL_REVIEW_LABEL,
     includesSharedInfrastructure: false,
     domains: signals.domains,
     markers: signals.markers,
@@ -255,12 +258,13 @@ function buildReviewNotes(signals) {
     'Not exported (by design):',
     '- Supporting hosts such as shared cloud storage (never block these).',
     '- Regex sender shapes, brand local-parts, and phrase lures that need',
-    '  human review and would be too broad as an automatic trash rule.',
+    '  human review and cannot be translated faithfully into simple Gmail filters.',
     '- Genuine brand domains (for example a real retailer or government domain).',
     '',
     'Gmail: Settings > See all settings > Filters and Blocked Addresses > Import',
-    'filters. Review the list, then confirm. "Delete it" means Trash, not',
-    'permanent deletion. Gmail may ask you to verify your identity.',
+    'filters. Review the list, then confirm. The Gmail export only applies',
+    `the label "${GMAIL_REVIEW_LABEL}"; it does not skip the Inbox, mark as read or delete.`,
+    'Leave the option to apply to existing conversations unchecked.',
     '',
     'Outlook: add domains under Junk email > Blocked senders and domains, and',
     'create the suggested rules under Mail > Rules. In Junk, prefer Block or',

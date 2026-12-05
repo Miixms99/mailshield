@@ -67,7 +67,10 @@ assert.equal(entryCount, live.markers.length + live.domains.length);
 const xmlEmails = xml.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
 assert.deepEqual([...new Set(xmlEmails)], ['filters@example.com'], 'Gmail XML may only contain the example.com author placeholder');
 assert.ok(xml.includes('filters@example.com'));
-assert.ok(xml.includes('shouldTrash'));
+assert.deepEqual(propertyValues(xml, 'label'), Array(entryCount).fill('Verdacht'));
+for (const action of ['shouldTrash', 'shouldArchive', 'shouldMarkAsRead', 'forwardTo']) {
+  assert.deepEqual(propertyValues(xml, action), [], `unexpected Gmail action: ${action}`);
+}
 const phrases = propertyValues(xml, 'hasTheWord');
 assert.ok(phrases.includes('"111.957097"'));
 assert.ok(phrases.includes('"111-957097"'));
@@ -110,6 +113,8 @@ const manifest = JSON.parse(fs.readFileSync(path.join(outDir, 'export-manifest.j
 assert.equal(manifest.optional, true);
 assert.equal(manifest.reviewRequired, true);
 assert.equal(manifest.automaticMailboxActions, false);
+assert.equal(manifest.gmailAction, 'label_only');
+assert.equal(manifest.gmailLabel, 'Verdacht');
 assert.equal(manifest.includesSharedInfrastructure, false);
 assert.equal(manifest.filterRevision, rules.filterRevision);
 
